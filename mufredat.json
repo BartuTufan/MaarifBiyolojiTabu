@@ -1,0 +1,151 @@
+[
+  {
+    "tema": "Yaşam",
+    "uniteler": [
+      {
+        "unite": "Yaşam Bilimi: Biyoloji",
+        "konular": [
+          "Biyoteknolojinin Önemi ve Biyoteknolojideki Dönüm Noktalarının İnsan Hayatına Katkıları",
+          "Bilim, Bilimin Doğası ve Bilimsel Araştırma Süreçleri",
+          "Bilimsel Araştırmaların Bilim Etiğine Uygunluğu",
+          "Canlıların Ortak Özellikleri"
+        ]
+      },
+      {
+        "unite": "Sınıflandırma ve Biyoçeşitlilik",
+        "konular": [
+          "Canlıların Sınıflandırılması",
+          "Sınıflandırmada Üç Üst Alem Sistemi - Bakteriler ve Arkeler Alemi",
+          "Sınıflandırmada Üç Üst Alem Sistemi - Ökaryotlar",
+          "Biyoçeşitlilik"
+        ]
+      }
+    ]
+  },
+  {
+    "tema": "Organizasyon",
+    "uniteler": [
+      {
+        "unite": "Temel Bileşenler",
+        "konular": [
+          "İnorganik Moleküller",
+          "Karbohidrat",
+          "Yağ",
+          "Protein",
+          "Enzim",
+          "Nükleik Asitler",
+          "Vitamin",
+          "Organik Moleküllerin Ayıraçları"
+        ]
+      },
+      {
+        "unite": "Hücrenin Organizasyonu",
+        "konular": [
+          "Prokaryot ve Ökaryot Hücre",
+          "Hücrenin Kısımları",
+          "Hücre Zarından Madde Geçişleri",
+          "Hücre, Doku, Organ ve Sistemlerin Organizasyonu"
+        ]
+      }
+    ]
+  },
+  {
+    "tema": "Enerji",
+    "uniteler": [
+      {
+        "unite": "Güneşten Besinlere",
+        "konular": [
+          "Canlılık için Enerjinin Önemi ve ATP",
+          "Fotosentez",
+          "Kemosentez"
+        ]
+      },
+      {
+        "unite": "Besinlerden Enerjiye",
+        "konular": [
+          "Sindirim - Canlılarda Sindirim Yapıları",
+          "İnsanda Sindirim",
+          "Hücresel Solunum",
+          "Fermantasyon",
+          "Enerji - Metabolizma İlişkisi"
+        ]
+      }
+    ]
+  },
+  {
+    "tema": "Ekoloji",
+    "uniteler": [
+      {
+        "unite": "Ekosistemler",
+        "konular": [
+          "Ekosistemin Bileşenleri (Cansız ve Canlı Bileşenler)",
+          "Komüniteler",
+          "Popülasyonlar",
+          "Ekosistemde Madde ve Enerji Akışı",
+          "Madde Döngüleri"
+        ]
+      },
+      {
+        "unite": "Ekolojik Sürdürülebilirlik",
+        "konular": [
+          "Ekolojik Sürdürülebilirliğin Önemi",
+          "Ekolojik Sürdürülebilirliği Kısıtlayan/Engelleyen Durumlar",
+          "Ekolojik Sürdürülebilirliğin Sağlanması"
+        ]
+      }
+    ]
+  },
+  {
+    "tema": "Tepki",
+    "uniteler": [
+      {
+        "unite": "Canlılık ve Tepki",
+        "konular": [
+          "Canlılarda Tepki Mekanizması"
+        ]
+      },
+      {
+        "unite": "Bitkilerde Tepki",
+        "konular": [
+          "Bitkisel Hormonlar",
+          "Bitkilerde Tepki Mekanizmaları",
+          "Bitkilerde Yönelme Hareketleri"
+        ]
+      },
+      {
+        "unite": "Hayvanlarda Tepki",
+        "konular": [
+          "Nöronlar ve Yapısı",
+          "Duyu Organları",
+          "Hayvanda Sinir Sistemi",
+          "İnsanda Sinir Sistemi",
+          "Refleksler",
+          "Kemik",
+          "Eklem ve Kaslar",
+          "Kasların Kasılma Mekanizması",
+          "Bağışıklık ve Alerji"
+        ]
+      }
+    ]
+  },
+  {
+    "tema": "Homeostazi",
+    "uniteler": [
+      {
+        "unite": "Homeostazinin Canlılar İçin Önemi",
+        "konular": [
+          "Homeostazinin Canlılar için Önemi",
+          "Homeostatik Süreçler",
+          "Pozitif ve Negatif Geri Bildirim",
+          "Sinir Sistemi ve Homeostazi",
+          "Endokrin Sistem ve Homeostazi",
+          "Dolaşım Sistemi ve Homeostazi",
+          "Solunum Sistemi ve Homeostazi",
+          "Boşaltım Sistemi ve Homeostazi",
+          "Sistemlerin Eş Güdümlü Çalışması",
+          "Homeostazinin Sağlanamadığı Durumlar"
+        ]
+      }
+    ]
+  }
+]

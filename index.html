@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07090c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bio Tabu">
+  <title>Biyoloji Tabu</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 0. KARŞILAMA -->
+    <section id="screen-home" class="screen center home">
+      <img class="home-logo" src="icon-512.png" alt="" width="96" height="96">
+      <div>
+        <h1 class="home-title">Biyoloji <span>Tabu</span></h1>
+        <p class="home-sub" id="home-sub">Kelimeyi anlat, yasaklı kelimelere dikkat et!</p>
+      </div>
+      <ul class="how">
+        <li><span>1</span>Takımları ve kuralları belirle.</li>
+        <li><span>2</span>Müfredattan oynanacak konuları seç.</li>
+        <li><span>3</span>Anlatıcı telefonu alır, süre bitene kadar anlatır.</li>
+      </ul>
+      <div class="home-actions">
+        <button type="button" class="btn btn-primary btn-big" id="home-new">Yeni oyun</button>
+        <button type="button" class="btn btn-ghost" id="home-resume" hidden>Devam eden oyuna dön</button>
+      </div>
+    </section>
+
+    <!-- 1. KURULUM (3 adım) -->
+    <section id="screen-setup" class="screen">
+      <div class="wiz-top">
+        <button type="button" class="icon-btn" id="wiz-back" aria-label="Geri">←</button>
+        <div class="wiz-steps">
+          <span class="wiz-dot"></span><span class="wiz-dot"></span><span class="wiz-dot"></span>
+        </div>
+        <span class="wiz-count" id="wiz-count">1 / 3</span>
+      </div>
+
+      <header class="wiz-head">
+        <p class="eyebrow" id="wiz-eyebrow"></p>
+        <h1 id="wiz-title"></h1>
+        <p class="hint" id="wiz-sub"></p>
+      </header>
+
+      <!-- Adım 1: Takımlar -->
+      <div class="wiz-step" data-step="0">
+        <div class="panel">
+          <h2>Kaç takım?</h2>
+          <div class="seg seg-big" data-setting="teamCount">
+            <button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button>
+            <button type="button" data-value="4">4</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Takım adları</h2>
+          <div id="team-names" class="team-names"></div>
+        </div>
+      </div>
+
+      <!-- Adım 2: Kurallar -->
+      <div class="wiz-step" data-step="1">
+        <div class="panel">
+          <h2>Oyun nasıl bitsin?</h2>
+          <div class="seg" data-setting="endMode">
+            <button type="button" data-value="rounds">Tur sayısı</button>
+            <button type="button" data-value="score">Hedef puan</button>
+          </div>
+          <label class="field-label" id="end-label">Kaç tur oynansın?</label>
+          <div class="seg" data-setting="endValue" id="end-values"></div>
+          <p class="hint" id="end-hint"></p>
+        </div>
+        <div class="panel">
+          <h2>Anlatma süresi</h2>
+          <div class="seg" data-setting="duration">
+            <button type="button" data-value="30">30 sn</button>
+            <button type="button" data-value="45">45 sn</button>
+            <button type="button" data-value="60">60 sn</button>
+            <button type="button" data-value="90">90 sn</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Pas hakkı (her turda)</h2>
+          <div class="seg" data-setting="passLimit">
+            <button type="button" data-value="0">0</button>
+            <button type="button" data-value="1">1</button>
+            <button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button>
+            <button type="button" data-value="5">5</button>
+            <button type="button" data-value="-1">∞</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Tabu olunca</h2>
+          <div class="seg" data-setting="tabuPenalty">
+            <button type="button" data-value="1">−1 puan</button>
+            <button type="button" data-value="0">Puan gitmez</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adım 3: Konular -->
+      <div class="wiz-step" data-step="2">
+        <div class="topic-toolbar">
+          <span class="hint" id="topic-total"></span>
+          <button type="button" class="link" id="toggle-all">Tümünü seç</button>
+        </div>
+        <div id="topic-list" class="unit-list"></div>
+      </div>
+
+      <div class="sticky-bottom">
+        <button type="button" class="btn btn-primary btn-big" id="wiz-next">İleri</button>
+      </div>
+    </section>
+
+    <!-- 2. SIRA EKRANI -->
+    <section id="screen-ready" class="screen center">
+      <p class="eyebrow" id="ready-round"></p>
+      <div class="team-badge" id="ready-team"></div>
+      <p class="ready-text">Telefonu bu takımın <b>anlatıcısına</b> ver.<br>Kart, Başla'ya basınca görünecek.</p>
+      <div class="mini-scores" id="ready-scores"></div>
+      <button type="button" class="btn btn-primary btn-big" id="begin-turn">Başla</button>
+      <button type="button" class="link muted" id="quit-from-ready">Oyunu bitir</button>
+    </section>
+
+    <!-- 3. OYUN -->
+    <section id="screen-play" class="screen play">
+      <div class="play-top">
+        <div class="play-team" id="play-team"></div>
+        <div class="play-timer" id="play-timer">60</div>
+        <button type="button" class="icon-btn" id="pause-btn" aria-label="Duraklat">❚❚</button>
+      </div>
+      <div class="timebar"><div id="timebar-fill"></div></div>
+      <div class="play-stats">
+        <span>Bu tur: <b id="turn-score">0</b></span>
+        <span id="deck-left"></span>
+      </div>
+
+      <div class="card" id="card">
+        <div class="card-topic" id="card-topic"></div>
+        <div class="card-word" id="card-word"></div>
+        <ul class="card-taboo" id="card-taboo"></ul>
+      </div>
+
+      <button type="button" class="link undo" id="undo-btn">↶ Son hamleyi geri al</button>
+
+      <div class="actions">
+        <button type="button" class="btn act act-tabu" id="btn-tabu">Tabu</button>
+        <button type="button" class="btn act act-pass" id="btn-pass">Pas<small id="pass-left"></small></button>
+        <button type="button" class="btn act act-ok" id="btn-ok">Doğru</button>
+      </div>
+
+      <div class="overlay" id="pause-overlay" hidden>
+        <div class="overlay-box">
+          <h2>Duraklatıldı</h2>
+          <p>Kart gizlendi. Süre durdu.</p>
+          <button type="button" class="btn btn-primary btn-big" id="resume-btn">Devam et</button>
+          <button type="button" class="btn btn-ghost" id="end-turn-btn">Turu bitir</button>
+          <button type="button" class="link muted" id="quit-from-pause">Oyunu bitir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TUR ÖZETİ -->
+    <section id="screen-summary" class="screen">
+      <header class="sum-head">
+        <p class="eyebrow">Tur bitti</p>
+        <h1 id="sum-title"></h1>
+        <p class="sum-points" id="sum-points"></p>
+      </header>
+      <div class="panel">
+        <h2>Bu turdaki kartlar</h2>
+        <ul class="log" id="sum-log"></ul>
+      </div>
+      <div class="panel">
+        <h2>Puan durumu</h2>
+        <ol class="scoreboard" id="sum-scores"></ol>
+      </div>
+      <div class="sticky-bottom">
+        <button type="button" class="btn btn-primary btn-big" id="next-turn">Devam</button>
+      </div>
+    </section>
+
+    <!-- 5. OYUN SONU -->
+    <section id="screen-end" class="screen center">
+      <div class="trophy">🏆</div>
+      <p class="eyebrow">Oyun bitti</p>
+      <h1 id="end-title"></h1>
+      <ol class="scoreboard wide" id="end-scores"></ol>
+      <button type="button" class="btn btn-primary btn-big" id="play-again">Aynı ayarlarla yeniden oyna</button>
+      <button type="button" class="btn btn-ghost" id="to-setup">Ayarları değiştir</button>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
